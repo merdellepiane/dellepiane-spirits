@@ -949,6 +949,69 @@
       .nav-inner { padding: 0 24px; }
       #contacto { padding: 60px 24px; }
     }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--negro);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+    /* X cuando está abierto */
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Menú desplegable mobile */
+    .nav-mobile-menu {
+      display: none;
+      background: var(--blanco);
+      border-top: 1px solid var(--borde);
+    }
+    .nav-mobile-menu.open { display: block; }
+    .nav-mobile-menu ul { list-style: none; padding: 8px 0 16px; }
+    .nav-mobile-menu li { border-bottom: 1px solid var(--borde); }
+    .nav-mobile-link {
+      display: block;
+      padding: 14px 24px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--negro);
+    }
+    .nav-mobile-tienda {
+      display: block;
+      margin: 16px 24px 8px;
+      padding: 12px 24px;
+      background: var(--azul);
+      color: var(--blanco);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+    }
   </style>
 </head>
 <body>
@@ -972,7 +1035,20 @@
           <a href="#" class="lang-btn" data-lang="en">EN</a>
         </div>
         <a href="https://www.dellepianespirits.com/store/" target="_blank" class="btn-tienda"><span data-es>Tienda</span><span data-en>Shop</span></a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+    </div>
+    <!-- Menú mobile desplegable -->
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <ul>
+        <li><a href="#historia" class="nav-mobile-link"><span data-es>Historia</span><span data-en>History</span></a></li>
+        <li><a href="#productos" class="nav-mobile-link"><span data-es>Productos</span><span data-en>Products</span></a></li>
+        <li><a href="#exportacion" class="nav-mobile-link"><span data-es>Exportación</span><span data-en>Export</span></a></li>
+        <li><a href="#contacto" class="nav-mobile-link"><span data-es>Contacto</span><span data-en>Contact</span></a></li>
+        <li><a href="https://www.dellepianespirits.com/store/" target="_blank" class="nav-mobile-tienda"><span data-es>Tienda</span><span data-en>Shop</span></a></li>
+      </ul>
     </div>
   </nav>
 
@@ -1068,7 +1144,7 @@
 
   <!-- ── BANNER BLACK FRIDAY ── -->
   <div id="bf-banner" style="display:none">
-    <a href="https://www.dellepianespirits.com/store/" target="_blank" rel="noopener" style="display:block;line-height:0;font-size:0;">
+    <a href="https://www.dellepianespirits.com/store/ofertas/?utm_source=website&utm_medium=banner&utm_campaign=black_friday_2026" target="_blank" rel="noopener" style="display:block;line-height:0;font-size:0;">
       <picture>
         <source media="(max-width:600px)" srcset="images/banners-noviembre-boack-fridaymobile.png">
         <img src="images/banners-noviembre-boack-friday.png" alt="Black Friday — hasta 20% OFF del 27 al 30 de noviembre" style="width:100%;display:block;">
@@ -1362,6 +1438,25 @@
       if (saved === 'en') setLang('en');
     })();
 
+    /* ── Hamburger menu ── */
+    (function(){
+      var btn  = document.getElementById('nav-hamburger');
+      var menu = document.getElementById('nav-mobile-menu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function(){
+        var open = menu.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+      });
+      // Cerrar al hacer click en un link
+      menu.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          menu.classList.remove('open');
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded', false);
+        });
+      });
+    })();
 
     /* ── Hero Slider ── */
     (function () {
