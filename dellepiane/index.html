@@ -964,7 +964,7 @@
   </div>
   <style>
     #bf-banner a { display:block; line-height:0; font-size:0; color:transparent; background:#e91e8c; }
-    #bf-img { width:100%; display:block; max-height:160px; object-fit:cover; object-position:center; }
+    #bf-img { width:100%; display:block; max-height:120px; object-fit:cover; object-position:center; }
     @media (max-width: 600px) { #bf-img { max-height:none; } }
   </style>
   <script>
@@ -974,13 +974,18 @@
       if (new Date() < expire) {
         var banner = document.getElementById('bf-banner');
         banner.style.display = 'block';
-        // Cuando el DOM esté listo, bajamos la navbar fixed para que quede debajo del banner
-        document.addEventListener('DOMContentLoaded', function() {
+        function ajustarNav() {
           var nav = document.querySelector('nav.site-nav');
-          if (nav && banner) {
-            nav.style.top = banner.offsetHeight + 'px';
-          }
-        });
+          if (nav) nav.style.top = banner.offsetHeight + 'px';
+        }
+        // Ajustar cuando carga la imagen Y cuando cambia el tamaño de ventana
+        var img = document.getElementById('bf-img');
+        if (img) {
+          img.addEventListener('load', ajustarNav);
+          if (img.complete) ajustarNav();
+        }
+        window.addEventListener('resize', ajustarNav);
+        document.addEventListener('DOMContentLoaded', ajustarNav);
       }
     })();
   </script>
