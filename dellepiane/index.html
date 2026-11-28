@@ -953,43 +953,6 @@
 </head>
 <body>
 
-  <!-- ── BANNER BLACK FRIDAY ── -->
-  <div id="bf-banner" style="display:none">
-    <a href="https://dellepianespirits.com/store" target="_blank" rel="noopener">
-      <picture>
-        <source media="(max-width: 600px)" srcset="images/banners-noviembre-boack-fridaymobile.png">
-        <img src="images/banners-noviembre-boack-friday.png" alt="Black Friday — hasta 20% OFF del 27 al 30 de noviembre" id="bf-img">
-      </picture>
-    </a>
-  </div>
-  <style>
-    #bf-banner a { display:block; line-height:0; font-size:0; color:transparent; background:#e91e8c; }
-    #bf-img { width:100%; display:block; max-height:120px; object-fit:cover; object-position:center; }
-    @media (max-width: 600px) { #bf-img { max-height:none; } }
-  </style>
-  <script>
-    (function() {
-      // Expira el 1/12/2026 a las 00:00:00 hora Buenos Aires (UTC-3 = 03:00 UTC)
-      var expire = new Date('2026-12-01T03:00:00Z');
-      if (new Date() < expire) {
-        var banner = document.getElementById('bf-banner');
-        banner.style.display = 'block';
-        function ajustarNav() {
-          var nav = document.querySelector('nav.site-nav');
-          if (nav) nav.style.top = banner.offsetHeight + 'px';
-        }
-        // Ajustar cuando carga la imagen Y cuando cambia el tamaño de ventana
-        var img = document.getElementById('bf-img');
-        if (img) {
-          img.addEventListener('load', ajustarNav);
-          if (img.complete) ajustarNav();
-        }
-        window.addEventListener('resize', ajustarNav);
-        document.addEventListener('DOMContentLoaded', ajustarNav);
-      }
-    })();
-  </script>
-
   <!-- NAVBAR -->
   <nav class="site-nav">
     <div class="nav-inner">
@@ -1016,8 +979,27 @@
   <!-- HERO SLIDER -->
   <section id="hero">
 
+    <!-- SLIDE BLACK FRIDAY (se oculta automáticamente el 1/12/2026 00:00 hs BA) -->
+    <article class="slide active" data-type="image" id="slide-bf">
+      <a href="https://www.dellepianespirits.com/store/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;">
+        <picture style="display:block;width:100%;height:100%;">
+          <source media="(max-width: 600px)" srcset="images/banners-noviembre-boack-fridaymobile.png">
+          <img src="images/banners-noviembre-boack-friday.png" alt="Black Friday — hasta 20% OFF" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
+        </picture>
+      </a>
+    </article>
+    <script>
+      (function(){
+        var expire = new Date('2026-12-01T03:00:00Z');
+        if (new Date() >= expire) {
+          var el = document.getElementById('slide-bf');
+          if (el) el.remove();
+        }
+      })();
+    </script>
+
     <!-- SLIDE 1 -->
-    <article class="slide active" data-type="image">
+    <article class="slide" data-type="image">
       <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=1600&q=85');"></div>
       <div class="slide-overlay"></div>
       <div class="slide-overlay-bottom"></div>
