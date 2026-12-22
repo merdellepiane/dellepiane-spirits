@@ -3,6 +3,9 @@
 # La tienda (/store) tiene su propio .htaccess: no se toca.
 # Las redirecciones de dellepiane.com.ar, Tres Plumas y Golden Age están en el panel de DreamHost.
 
+# No mostrar el listado de archivos de las carpetas (22/12/2026)
+Options -Indexes
+
 # Links viejos de la tienda anterior (Search Console los marcaba 404) — 09/11/2026
 RedirectMatch 301 ^/checkout/?$ /store/check-out/
 RedirectMatch 301 ^/tienda(/.*)?$ /store/
